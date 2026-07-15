@@ -1,4 +1,4 @@
-﻿const translations = {
+const translations = {
     en: {
         "nav_home": "Home",
         "nav_overview": "Overview",
@@ -19,7 +19,7 @@
         "stat_diameter": "Diameter",
         "stat_productivity": "Productivity",
         "stat_productivity_val": "50 g/h",
-        "page_title": "Filament Extruder | Alpha Code Dynamic",
+        "page_title": "Filament Extruder | EcoFab Team",
         "page_desc": "Filament Extruder project for recycling plastic waste into high-quality 3D printing filaments. A step towards a sustainable future.",
         "hs_frame": "Frame Structure",
         "hs_motor": "Stepper Motor",
@@ -204,7 +204,7 @@
         "footer_desc": "Filament Extruder project for recycling plastic waste into 3D printing filaments. A step towards a sustainable future in Egypt.",
         "footer_links_title": "Quick Links",
         "footer_contact_title": "Contact Us",
-        "footer_rights": "© 2026 Alpha Code Dynamic. All rights reserved.",
+        "footer_rights": "© 2026 EcoFab Team. All rights reserved.",
         "footer_privacy": "Privacy Policy",
         "footer_terms": "Terms & Conditions",
         "footer_sitemap": "Sitemap",
@@ -251,7 +251,15 @@
         "logging_in": "Logging in...",
         "no_members": "No team members yet",
         "no_components": "No components added yet",
-        "no_supervisors": "No supervisors yet"
+        "no_supervisors": "No supervisors yet",
+        "btn_explore_shredder": "Explore Shredder Details",
+        "btn_explore_machine": "Explore Extruder Details",
+        "shredder_details_title": "Shredder Machine Details",
+        "machine_details_title": "Extrusion System Details",
+        "back_home_btn": "Back to Home",
+        "app_banner_title": "Download Our App",
+        "app_banner_desc": "Get the EcoFab Team app for the best experience",
+        "app_banner_btn": "Download"
     },
     ar: {
         "nav_home": "الرئيسية",
@@ -458,7 +466,7 @@
         "footer_desc": "مشروع Filament Extruder لبثق البلاستيك المعاد تدويره إلى خيوط طباعة ثلاثية الأبعاد. خطوة نحو مستقبل مستدام في مصر.",
         "footer_links_title": "روابط سريعة",
         "footer_contact_title": "تواصل معنا",
-        "footer_rights": "© 2026 Alpha Code Dynamic. جميع الحقوق محفوظة.",
+        "footer_rights": "© 2026 EcoFab Team. جميع الحقوق محفوظة.",
         "footer_privacy": "سياسة الخصوصية",
         "footer_terms": "الشروط والأحكام",
         "footer_sitemap": "خريطة الموقع",
@@ -505,6 +513,14 @@
         "logging_in": "جاري الدخول...",
         "no_members": "لا يوجد أعضاء حالياً",
         "no_components": "لا يوجد مكونات مضافة",
-        "no_supervisors": "لا يوجد مشرفين حالياً"
+        "no_supervisors": "لا يوجد مشرفين حالياً",
+        "btn_explore_shredder": "استكشاف تفاصيل المفرمة",
+        "btn_explore_machine": "استكشاف تفاصيل الماكينة",
+        "shredder_details_title": "تفاصيل ماكينة التقطيع",
+        "machine_details_title": "تفاصيل ماكينة البثق",
+        "back_home_btn": "العودة للرئيسية",
+        "app_banner_title": "حمّل تطبيقنا",
+        "app_banner_desc": "احصل على تطبيق EcoFab Team لأفضل تجربة استخدام",
+        "app_banner_btn": "تحميل"
     }
 };
