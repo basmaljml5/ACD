@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Project Book - Alpha Code Dynamic">
+    <meta name="keywords" content="book, project, documentation, 3D printing, filament, recycling">
+    <meta name="author" content="Alpha Code Dynamic">
+    <meta name="robots" content="index, follow">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://acd-project.web.app/book.html">
+    <meta property="og:title" content="Project Book | Alpha Code Dynamic">
+    <meta property="og:description" content="Project documentation and reference book.">
+    <meta property="og:image" content="https://acd-project.web.app/favicon.png">
+    
+    <title>كتاب المشروع | Alpha Code Dynamic</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Tajawal:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="translations.js?v=3" charset="UTF-8"></script>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        .book-hero {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .book-cover {
+            width: 280px;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+            margin: 2rem auto;
+            border: 1px solid var(--clr-border);
+            display: block;
+        }
+        .book-cover-placeholder {
+            width: 280px;
+            height: 380px;
+            border-radius: 16px;
+            margin: 2rem auto;
+            background: linear-gradient(135deg, rgba(255,183,3,0.1), rgba(255,255,255,0.05));
+            border: 2px dashed var(--clr-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--clr-text-muted);
+        }
+        .book-cover-placeholder i {
+            font-size: 4rem;
+            color: var(--clr-primary);
+        }
+        .book-title {
+            font-family: var(--font-ar);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .book-desc {
+            color: var(--clr-text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+        .book-reader {
+            display: none;
+            margin: 2rem auto;
+            max-width: 1000px;
+        }
+        .book-reader.active {
+            display: block;
+        }
+        .book-reader iframe {
+            width: 100%;
+            height: 80vh;
+            border-radius: 16px;
+            border: 1px solid var(--clr-border);
+            background: #fff;
+        }
+        .book-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .loading-book {
+            text-align: center;
+            padding: 4rem;
+            color: var(--clr-text-muted);
+        }
+        .loading-book i {
+            font-size: 3rem;
+            color: var(--clr-primary);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <aside class="sidebar glass-card" id="sidebar">
+        <div class="sidebar-user-section" id="sidebarUserSection" style="display: none;">
+            <div class="sidebar-user-card" onclick="openUserProfileModal()">
+                <div class="sidebar-user-avatar" id="sidebarUserAvatar">
+                    <i class="ri-user-line"></i>
+                </div>
+                <div class="sidebar-user-info">
+                    <span class="sidebar-user-name" id="sidebarUserName">المستخدم</span>
+                    <span class="sidebar-user-email" id="sidebarUserEmail">email@example.com</span>
+                </div>
+                <i class="ri-edit-line edit-icon"></i>
+            </div>
+        </div>
+
+        <div class="sidebar-auth-section" id="sidebarAuthSection">
+            <a href="login.html" class="sidebar-login-btn">
+                <i class="ri-login-circle-line"></i>
+                <span>تسجيل الدخول</span>
+            </a>
+            <a href="register.html" class="sidebar-register-btn">
+                <i class="ri-user-add-line"></i>
+                <span>إنشاء حساب</span>
+            </a>
+        </div>
+
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon"><i class="ri-recycle-fill"></i></span>
+                <div class="logo-text">
+                    <span class="brand-en" id="brandName">Filament Extruder</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html#home" class="nav-item"><i class="ri-home-4-line"></i> <span data-i18n="nav_home">Home</span></a>
+            <a href="index.html#overview" class="nav-item"><i class="ri-play-circle-line"></i> <span data-i18n="nav_overview">Overview</span></a>
+            <a href="index.html#machine" class="nav-item"><i class="ri-cpu-line"></i> <span data-i18n="nav_machine">Machine</span></a>
+            <a href="book.html" class="nav-item active"><i class="ri-book-open-line"></i> <span>كتاب المشروع</span></a>
+            <a href="index.html#blog" class="nav-item"><i class="ri-article-line"></i> <span data-i18n="nav_blog">Blog</span></a>
+            <a href="index.html#team" class="nav-item"><i class="ri-group-line"></i> <span data-i18n="nav_team">Team</span></a>
+        </nav>
+
+        <div class="sidebar-logout" id="sidebarLogout" style="display: none;" onclick="logoutUser()">
+            <i class="ri-logout-circle-line"></i>
+            <span>تسجيل الخروج</span>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display: none;"></div>
+
+    <div class="glass-container">
+
+        <header class="glass-header">
+            <button class="icon-btn sidebar-toggle" id="sidebarToggle"><i class="ri-menu-2-line"></i></button>
+            <div class="logo">
+                <span class="logo-icon"><i class="ri-recycle-fill"></i></span>
+                <div class="logo-text">
+                    <span class="brand-en" id="brandNameHeader">Filament Extruder</span>
+                    <span class="brand-sub" id="brandSubHeader">Alpha Code Dynamic</span>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="index.html#overview" data-i18n="nav_overview">Overview</a></li>
+                    <li><a href="index.html#machine" data-i18n="nav_machine">Machine</a></li>
+                    <li><a href="index.html#team" data-i18n="nav_team">Team</a></li>
+                    <li><a href="index.html#blog" data-i18n="nav_blog">Blog</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="lang-toggle" id="langToggle" data-i18n="lang_toggle">عربي</button>
+                <a href="index.html#contact" class="btn btn-primary" data-i18n="nav_contact">Contact Us</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="book-hero" id="bookSection">
+                <div class="loading-book" id="bookLoading">
+                    <i class="ri-loader-4-line ri-spin"></i>
+                    <p>جاري تحميل الكتاب...</p>
+                </div>
+
+                <div id="bookContent" style="display: none;">
+                    <div class="badge"><i class="ri-book-open-line"></i> <span>كتاب المشروع</span></div>
+                    <h1 class="book-title" id="bookTitleDisplay"></h1>
+                    <p class="book-desc" id="bookDescDisplay"></p>
+
+                    <div id="bookCoverWrap">
+                        <img id="bookCoverImg" class="book-cover" src="" alt="غلاف الكتاب" style="display: none;">
+                        <div id="bookCoverPlaceholder" class="book-cover-placeholder">
+                            <i class="ri-book-open-line"></i>
+                            <span>غلاف الكتاب</span>
+                        </div>
+                    </div>
+
+                    <div class="book-actions" id="bookActions">
+                        <button class="btn btn-primary" onclick="openBookPasswordModal()">
+                            <i class="ri-eye-line"></i> <span>عرض الكتاب</span>
+                        </button>
+                        <button class="btn btn-outline" onclick="openBookPasswordModal()">
+                            <i class="ri-download-cloud-line"></i> <span>تحميل الكتاب</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="book-reader" id="bookReader">
+                    <div class="book-actions" style="margin-bottom: 1rem;">
+                        <button class="btn btn-outline" onclick="closeBookReader()">
+                            <i class="ri-close-line"></i> <span>إغلاق</span>
+                        </button>
+                        <button class="btn btn-primary" id="bookDownloadBtn" onclick="downloadBook()">
+                            <i class="ri-download-cloud-line"></i> <span>تحميل</span>
+                        </button>
+                    </div>
+                    <iframe id="bookIframe" src="" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <div class="text-center" style="margin: 2rem 0 4rem;">
+                <a href="index.html" class="btn btn-outline" style="padding: 1rem 2.5rem; font-size: 1.1rem; border-radius: 14px;">
+                    <i class="ri-arrow-left-line"></i> <span data-i18n="back_home_btn">Back to Home</span>
+                </a>
+            </div>
+        </main>
+
+        <footer class="glass-footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo"><i class="ri-recycle-fill"></i></div>
+                    <p data-i18n="footer_desc">Transforming plastic waste into 3D printing filaments.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p id="copyrightText" data-i18n="footer_rights">&copy; 2026 Alpha Code Dynamic. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="password-modal-overlay" id="passwordModal" onclick="closePasswordModal()">
+        <div class="password-modal-card" onclick="event.stopPropagation()">
+            <div class="password-icon">
+                <i class="ri-lock-password-line"></i>
+            </div>
+            <h3>محتوى محمي بكلمة سر</h3>
+            <p>أدخل كلمة السر للوصول إلى الكتاب</p>
+            <div class="password-input-group">
+                <i class="ri-key-line"></i>
+                <input type="password" id="passwordInput" placeholder="أدخل كلمة السر..." autocomplete="off">
+            </div>
+            <div class="password-error" id="passwordError" style="display: none;">
+                <i class="ri-error-warning-line"></i>
+                <span>كلمة السر غير صحيحة</span>
+            </div>
+            <div class="password-actions">
+                <button type="button" class="btn btn-outline" onclick="closePasswordModal()">إلغاء</button>
+                <button type="button" class="btn btn-primary" onclick="checkBookPassword()"><i class="ri-check-line"></i> دخول</button>
+            </div>
+            <div class="password-contact">
+                <p>لا تملك كلمة السر؟</p>
+                <a href="https://wa.me/201126515750" target="_blank" class="contact-link">
+                    <i class="ri-whatsapp-line"></i>
+                    <span>تواصل مع Bassem Ayman</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- SDKs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-storage-compat.js"></script>
+
+    <script src="script.js?v=3.1" charset="UTF-8"></script>
+
+    <script>
+        let bookData = null;
+        let pendingAction = null;
+
+        async function sha256(str) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(str.trim().toUpperCase());
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function loadGlobalSettings() {
+            try {
+                const doc = await db.collection('settings').doc('global').get();
+                if (doc.exists) {
+                    window.LIBRARY_PASSWORD_HASH = doc.data().libraryPassword || '';
+                }
+            } catch(e) { window.LIBRARY_PASSWORD_HASH = ''; }
+        }
+
+        async function loadBookData() {
+            try {
+                await loadGlobalSettings();
+                const doc = await db.collection('settings').doc('book').get();
+                if (doc.exists) {
+                    bookData = doc.data();
+                    document.getElementById('bookLoading').style.display = 'none';
+                    document.getElementById('bookContent').style.display = 'block';
+
+                    document.getElementById('bookTitleDisplay').textContent = bookData.title || 'كتاب المشروع';
+                    document.getElementById('bookDescDisplay').textContent = bookData.description || '';
+
+                    if (bookData.cover) {
+                        document.getElementById('bookCoverPlaceholder').style.display = 'none';
+                        const img = document.getElementById('bookCoverImg');
+                        img.src = bookData.cover;
+                        img.style.display = 'block';
+                    }
+                } else {
+                    document.getElementById('bookLoading').innerHTML = `
+                        <i class="ri-book-open-line" style="font-size:3rem;color:var(--clr-primary);margin-bottom:1rem;"></i>
+                        <p style="color:var(--clr-text-muted);">لم يتم رفع الكتاب بعد</p>
+                    `;
+                }
+            } catch (err) {
+                document.getElementById('bookLoading').innerHTML = `
+                    <i class="ri-error-warning-line" style="font-size:3rem;color:var(--clr-danger);margin-bottom:1rem;"></i>
+                    <p style="color:var(--clr-text-muted);">خطأ في تحميل الكتاب</p>
+                `;
+                console.error('Error loading book:', err);
+            }
+        }
+
+        function openBookPasswordModal() {
+            document.getElementById('passwordError').style.display = 'none';
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordModal').classList.add('active');
+            setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.remove('active');
+        }
+
+        async function checkBookPassword() {
+            const input = document.getElementById('passwordInput').value.trim();
+            if (!input) return;
+            const hash = await sha256(input);
+            if (window.LIBRARY_PASSWORD_HASH && hash === window.LIBRARY_PASSWORD_HASH) {
+                closePasswordModal();
+                showBookReader();
+            } else {
+                document.getElementById('passwordError').style.display = 'flex';
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+
+        function showBookReader() {
+            if (!bookData || !bookData.file) return;
+            document.getElementById('bookContent').style.display = 'none';
+            const reader = document.getElementById('bookReader');
+            reader.classList.add('active');
+
+            const iframe = document.getElementById('bookIframe');
+            iframe.src = `https://docs.google.com/viewer?url=${encodeURIComponent(bookData.file)}&embedded=true`;
+        }
+
+        function closeBookReader() {
+            document.getElementById('bookReader').classList.remove('active');
+            document.getElementById('bookIframe').src = '';
+            document.getElementById('bookContent').style.display = 'block';
+        }
+
+        function downloadBook() {
+            if (!bookData || !bookData.file) return;
+            const a = document.createElement('a');
+            a.href = bookData.file;
+            a.download = bookData.fileName || 'book.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(loadBookData, 500);
+            document.getElementById('passwordInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') checkBookPassword();
+            });
+        });
+    </script>
+</body>
+
+</html>

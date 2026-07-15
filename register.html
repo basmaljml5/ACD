@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register - Alpha Code Dynamic">
+    <title>Create Account | Alpha Code Dynamic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 183, 3, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 50%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                var(--clr-bg);
+            position: relative;
+        }
+
+        .auth-page::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 0;
+        }
+
+        @keyframes cardFlyIn {
+            0% { opacity: 0; transform: translateY(60px) scale(0.88); }
+            65% { opacity: 1; transform: translateY(-4px) scale(1.01); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-card {
+            background: rgba(14, 14, 18, 0.88);
+            backdrop-filter: blur(36px);
+            border: 1px solid rgba(255, 183, 3, 0.08);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 
+                0 30px 100px rgba(0, 0, 0, 0.45),
+                0 0 80px rgba(255, 183, 3, 0.03),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            animation: 
+                cardFlyIn 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                cardFloat 5s ease-in-out 0.8s infinite;
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .auth-card:hover {
+            box-shadow: 
+                0 40px 130px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(255, 183, 3, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 183, 3, 0.15);
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 15%;
+            right: 15%;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--clr-primary), transparent);
+            filter: blur(1px);
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-logo .logo-icon {
+            font-size: 3rem;
+            color: var(--clr-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-logo h1 {
+            font-family: var(--font-ar);
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #FFF, var(--clr-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .auth-logo p {
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .profile-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed var(--clr-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .profile-preview:hover {
+            border-color: var(--clr-primary);
+        }
+
+        .profile-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-preview .placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--clr-text-muted);
+        }
+
+        .profile-preview .placeholder i {
+            font-size: 2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-preview .placeholder span {
+            font-size: 0.75rem;
+        }
+
+        .profile-upload label {
+            margin-top: 0.8rem;
+            color: var(--clr-text);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .profile-upload label span {
+            color: #ef4444;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-ar);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--clr-text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--clr-border);
+            border-radius: 12px;
+            color: var(--clr-text);
+            font-family: var(--font-en);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--clr-primary);
+            box-shadow: 0 0 20px var(--clr-primary-glow);
+        }
+
+        .form-group input::placeholder {
+            color: var(--clr-text-muted);
+        }
+
+        .form-group .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--clr-text-muted);
+            font-size: 1.2rem;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .form-group:focus-within .input-icon {
+            color: var(--clr-primary);
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--clr-border);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .input-wrapper:focus-within {
+            border-color: var(--clr-primary);
+            box-shadow: 0 0 0 3px rgba(255, 183, 3, 0.08);
+        }
+        .input-wrapper .input-icon {
+            left: 1rem;
+        }
+        .input-wrapper input {
+            flex: 1;
+            border: none;
+            background: none;
+            padding: 1rem 0 1rem 3rem;
+            color: var(--clr-text);
+            font-family: var(--font-en);
+            font-size: 1rem;
+            outline: none;
+        }
+        .input-wrapper input::placeholder {
+            color: var(--clr-text-muted);
+        }
+        .input-wrapper .pw-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 2.2rem;
+            width: 2.8rem;
+            margin: 0.4rem 0 0.4rem 0.4rem;
+            background: none;
+            border: none;
+            border-left: 1px solid var(--clr-border);
+            color: var(--clr-text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            opacity: 0.5;
+            flex-shrink: 0;
+        }
+        .input-wrapper .pw-toggle:hover {
+            opacity: 1;
+            color: var(--clr-primary);
+        }
+        .input-wrapper:focus-within .pw-toggle {
+            opacity: 0.8;
+        }
+
+        .form-group.error input {
+            border-color: #ef4444;
+        }
+        .form-group.error .input-wrapper {
+            border-color: #ef4444;
+        }
+
+        .form-group .error-text {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .form-group.error .error-text {
+            display: block;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--clr-primary), #FF8C00);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-family: var(--font-ar);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--clr-primary-glow);
+        }
+
+        .btn-auth:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .auth-footer p {
+            color: var(--clr-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .auth-footer a {
+            color: var(--clr-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            background: rgba(193, 18, 31, 0.2);
+            border: 1px solid rgba(193, 18, 31, 0.5);
+            color: #ff6b6b;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        .success-msg {
+            background: rgba(45, 106, 79, 0.2);
+            border: 1px solid rgba(45, 106, 79, 0.5);
+            color: #4ade80;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .success-msg.show {
+            display: block;
+        }
+
+        .spinner-icon {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card glass-card">
+            <div class="auth-logo">
+                <div class="logo-icon"><i class="ri-recycle-fill"></i></div>
+                <h1>Alpha Code Dynamic</h1>
+                <p>إنشاء حساب جديد</p>
+            </div>
+
+            <div class="error-msg" id="regError"></div>
+            <div class="success-msg" id="regSuccess"></div>
+            <div class="error-msg" id="profileError" style="display:none;"></div>
+
+            <form class="auth-form" id="formRegister" action="#" method="post">
+                <div class="profile-upload">
+                    <div class="profile-preview" id="profilePreview" onclick="document.getElementById('profileImage').click()">
+                        <div class="placeholder">
+                            <i class="ri-user-add-line"></i>
+                            <span>صورة</span>
+                        </div>
+                    </div>
+                    <label for="profileImage">صورة المستخدم (اختياري)</label>
+                    <input type="file" id="profileImage" accept="image/*" style="display: none;">
+                </div>
+
+                <div class="form-group" id="nameGroup">
+                    <label>الاسم</label>
+                    <i class="ri-user-line input-icon"></i>
+                    <input type="text" id="regName" placeholder="أدخل اسمك الكامل" required autocomplete="name" name="name">
+                    <span class="error-text">يرجى إدخال الاسم</span>
+                </div>
+
+                <div class="form-group" id="phoneGroup">
+                    <label>رقم الهاتف</label>
+                    <i class="ri-phone-line input-icon"></i>
+                    <input type="tel" id="regPhone" placeholder="أدخل رقم الهاتف" required>
+                    <span class="error-text">يرجى إدخال رقم الهاتف</span>
+                </div>
+
+                <div class="form-group" id="emailGroup">
+                    <label>البريد الإلكتروني</label>
+                    <i class="ri-mail-line input-icon"></i>
+                    <input type="email" id="regEmail" placeholder="أدخل بريدك الإلكتروني" required autocomplete="email" name="email">
+                    <span class="error-text">يرجى إدخال بريد إلكتروني صالح</span>
+                </div>
+
+                <div class="form-group" id="passGroup">
+                    <label>كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="ri-lock-line input-icon"></i>
+                        <input type="password" id="regPass" placeholder="أدخل كلمة المرور" required minlength="6" autocomplete="new-password" name="password">
+                        <button type="button" class="pw-toggle" id="regPassToggle" onclick="
+                            const p = document.getElementById('regPass');
+                            const t = document.getElementById('regPassToggle');
+                            if (p.type === 'password') {
+                                p.type = 'text';
+                                t.innerHTML = '<i class=\'ri-eye-line\'></i>';
+                            } else {
+                                p.type = 'password';
+                                t.innerHTML = '<i class=\'ri-eye-off-line\'></i>';
+                            }
+                        "><i class="ri-eye-off-line"></i></button>
+                    </div>
+                    <span class="error-text">كلمة المرور يجب أن تكون 6 أحرف على الأقل</span>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    <span>إنشاء الحساب</span>
+                    <i class="ri-user-add-line"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZR0zw0xB1Ne5QS2IjlaQNRH37JkmphNI",
+            authDomain: "acd-project-3ca5e.firebaseapp.com",
+            projectId: "acd-project-3ca5e",
+            storageBucket: "acd-project-3ca5e.firebasestorage.app",
+            messagingSenderId: "45376089115",
+            appId: "1:45376089115:web:bb6042cddd9035f5819cbe"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        // Supabase client
+        const supabaseClient = supabase.createClient(
+            'https://shhfulzutbwrdmgxyhod.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNoaGZ1bHp1dGJ3cmRtZ3h5aG9kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3NTgxODMsImV4cCI6MjA5MzMzNDE4M30.7xQ1lb64DYyTo2BhfuMyfgYnz3K48K8xSn30pT_AQM0'
+        );
+
+        // Profile image preview
+        const profileImage = document.getElementById('profileImage');
+        const profilePreview = document.getElementById('profilePreview');
+
+        profileImage.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePreview.innerHTML = `<img src="${e.target.result}" alt="Profile">`;
+                };
+                reader.readAsDataURL(file);
+                profilePreview.classList.remove('error');
+                document.getElementById('profileError').classList.remove('show');
+            }
+        });
+
+        const formRegister = document.getElementById('formRegister');
+        const regError = document.getElementById('regError');
+        const regSuccess = document.getElementById('regSuccess');
+
+        formRegister.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = formRegister.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const pass = document.getElementById('regPass').value;
+            const imageFile = profileImage.files[0];
+
+            // Validation
+            let isValid = true;
+            
+            if (!name) {
+                document.getElementById('nameGroup').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('nameGroup').classList.remove('error');
+            }
+
+            if (!phone) {
+                document.getElementById('phoneGroup').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('phoneGroup').classList.remove('error');
+            }
+
+            if (!email || !email.includes('@')) {
+                document.getElementById('emailGroup').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('emailGroup').classList.remove('error');
+            }
+
+            if (!pass || pass.length < 6) {
+                document.getElementById('passGroup').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('passGroup').classList.remove('error');
+            }
+
+            if (!isValid) return;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="ri-loader-4-line spinner-icon"></i> جاري إنشاء الحساب...';
+
+            try {
+                // Create user
+                const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, pass);
+                const user = userCredential.user;
+
+                // Upload profile image to Supabase - user-profiles folder
+                let photoURL = null;
+                if (imageFile) {
+                    // Compress image first
+                    const compressedBlob = await new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.readAsDataURL(imageFile);
+                        reader.onload = (ev) => {
+                            const img = new Image();
+                            img.src = ev.target.result;
+                            img.onload = () => {
+                                const canvas = document.createElement('canvas');
+                                const ctx = canvas.getContext('2d');
+                                const scale = img.width > 800 ? 800 / img.width : 1;
+                                canvas.width = img.width * scale;
+                                canvas.height = img.height * scale;
+                                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                                canvas.toBlob(resolve, 'image/jpeg', 0.7);
+                            };
+                        };
+                    });
+                    
+                    const fileName = `${Date.now()}_profile.jpg`;
+                    
+                    // Try user-profiles bucket first
+                    let uploadSuccess = false;
+                    
+                    try {
+                        const { data, error } = await supabaseClient.storage
+                            .from('user-profiles')
+                            .upload(`${user.uid}/${fileName}`, compressedBlob);
+                        
+                        if (!error && data) {
+                            const { data: publicUrlData } = supabaseClient.storage
+                                .from('user-profiles')
+                                .getPublicUrl(`${user.uid}/${fileName}`);
+                            photoURL = publicUrlData.publicUrl;
+                            uploadSuccess = true;
+                        }
+                    } catch (e) {
+                        console.log('user-profiles bucket not available, using acd-uploads');
+                    }
+                    
+                    // Fallback to acd-uploads
+                    if (!uploadSuccess) {
+                        const { data, error } = await supabaseClient.storage
+                            .from('acd-uploads')
+                            .upload(`user-profiles/${user.uid}/${fileName}`, compressedBlob);
+                        
+                        if (!error && data) {
+                            const { data: publicUrlData } = supabaseClient.storage
+                                .from('acd-uploads')
+                                .getPublicUrl(`user-profiles/${user.uid}/${fileName}`);
+                            photoURL = publicUrlData.publicUrl;
+                        }
+                    }
+                }
+
+                // Save user data to Firestore
+                const db = firebase.firestore();
+                await db.collection('users').doc(user.uid).set({
+                    name: name,
+                    phone: phone,
+                    email: email,
+                    password: btoa(pass),
+                    photoURL: photoURL,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                // Send notification to admin
+                await db.collection('notifications').add({
+                    type: 'new_user',
+                    title: 'مستخدم جديد',
+                    message: `تم تسجيل مستخدم جديد: ${name}`,
+                    userName: name,
+                    userEmail: email,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    read: false
+                });
+
+                regSuccess.textContent = 'تم إنشاء الحساب بنجاح!';
+                regSuccess.classList.add('show');
+                btn.innerHTML = '<i class="ri-check-line"></i> تم بنجاح!';
+                btn.style.background = '#2d6a4f';
+                
+                sessionStorage.setItem('regEmail', email);
+                sessionStorage.setItem('regPass', pass);
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            } catch (error) {
+                regError.textContent = getErrorMessage(error.code);
+                regError.classList.add('show');
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+                
+                setTimeout(() => {
+                    regError.classList.remove('show');
+                }, 5000);
+            }
+        });
+
+        function getErrorMessage(code) {
+            const messages = {
+                'auth/email-already-in-use': 'هذا البريد الإلكتروني مسجل بالفعل.',
+                'auth/invalid-email': 'البريد الإلكتروني غير صالح.',
+                'auth/weak-password': 'كلمة المرور ضعيفة جداً.',
+                'auth/network-request-failed': 'خطأ في الشبكة. يرجى المحاولة لاحقاً.'
+            };
+            return messages[code] || 'حدث خطأ. يرجى المحاولة مرة أخرى.';
+        }
+    </script>
+</body>
+
+</html>

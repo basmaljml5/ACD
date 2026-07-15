@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login - Alpha Code Dynamic">
+    <title>Login | Alpha Code Dynamic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 183, 3, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 40%),
+                var(--clr-bg);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .auth-card {
+            background: rgba(20, 20, 25, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--clr-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent));
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo .logo-icon {
+            font-size: 3rem;
+            color: var(--clr-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-logo h1 {
+            font-family: var(--font-ar);
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #FFF, var(--clr-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .auth-logo p {
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-ar);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--clr-text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--clr-border);
+            border-radius: 12px;
+            color: var(--clr-text);
+            font-family: var(--font-en);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--clr-primary);
+            box-shadow: 0 0 20px var(--clr-primary-glow);
+        }
+
+        .form-group input::placeholder {
+            color: var(--clr-text-muted);
+        }
+
+        .form-group .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--clr-text-muted);
+            font-size: 1.2rem;
+        }
+
+        .form-group:focus-within .input-icon {
+            color: var(--clr-primary);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 0.5rem 0;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--clr-primary);
+            cursor: pointer;
+        }
+
+        .remember-me label {
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--clr-primary), #FF8C00);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-family: var(--font-ar);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-auth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--clr-primary-glow);
+        }
+
+        .btn-auth:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            color: var(--clr-text-muted);
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--clr-border);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .auth-footer p {
+            color: var(--clr-text-muted);
+            font-size: 0.95rem;
+        }
+
+        .auth-footer a {
+            color: var(--clr-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            background: rgba(193, 18, 31, 0.2);
+            border: 1px solid rgba(193, 18, 31, 0.5);
+            color: #ff6b6b;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+            margin-bottom: 1rem;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        .spinner-icon {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card glass-card">
+            <div class="auth-logo">
+                <div class="logo-icon"><i class="ri-recycle-fill"></i></div>
+                <h1>Alpha Code Dynamic</h1>
+                <p>تسجيل الدخول إلى حسابك</p>
+            </div>
+
+            <div class="error-msg" id="loginError"></div>
+
+            <form class="auth-form" id="formLogin">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <i class="ri-mail-line input-icon"></i>
+                    <input type="email" id="loginEmail" placeholder="أدخل بريدك الإلكتروني" required>
+                </div>
+
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <i class="ri-lock-line input-icon"></i>
+                    <input type="password" id="loginPass" placeholder="أدخل كلمة المرور" required>
+                </div>
+
+                <div class="remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">تذكرني</label>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    <span>تسجيل الدخول</span>
+                    <i class="ri-arrow-right-line"></i>
+                </button>
+            </form>
+
+            <div class="auth-divider">أو</div>
+
+            <div class="auth-footer">
+                <p>ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-auth-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZR0zw0xB1Ne5QS2IjlaQNRH37JkmphNI",
+            authDomain: "acd-project-3ca5e.firebaseapp.com",
+            projectId: "acd-project-3ca5e",
+            storageBucket: "acd-project-3ca5e.firebasestorage.app",
+            messagingSenderId: "45376089115",
+            appId: "1:45376089115:web:bb6042cddd9035f5819cbe"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        // Load saved email if remember me was checked
+        const savedEmail = localStorage.getItem('rememberedEmail');
+        if (savedEmail) {
+            document.getElementById('loginEmail').value = savedEmail;
+            document.getElementById('rememberMe').checked = true;
+        }
+
+        // Pre-fill email & password from registration
+        const regEmail = sessionStorage.getItem('regEmail');
+        const regPass = sessionStorage.getItem('regPass');
+        if (regEmail && regPass) {
+            document.getElementById('loginEmail').value = regEmail;
+            document.getElementById('loginPass').value = regPass;
+            sessionStorage.removeItem('regEmail');
+            sessionStorage.removeItem('regPass');
+        }
+
+        const formLogin = document.getElementById('formLogin');
+        const loginError = document.getElementById('loginError');
+
+        formLogin.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = formLogin.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPass').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="ri-loader-4-line spinner-icon"></i> جاري تسجيل الدخول...';
+
+            try {
+                const userCredential = await firebase.auth().signInWithEmailAndPassword(email, pass);
+                
+                // Remember me functionality
+                if (rememberMe) {
+                    localStorage.setItem('rememberedEmail', email);
+                } else {
+                    localStorage.removeItem('rememberedEmail');
+                }
+                
+                btn.innerHTML = '<i class="ri-check-line"></i> تم بنجاح!';
+                btn.style.background = '#2d6a4f';
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            } catch (error) {
+                loginError.textContent = getErrorMessage(error.code);
+                loginError.classList.add('show');
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+                
+                setTimeout(() => {
+                    loginError.classList.remove('show');
+                }, 5000);
+            }
+        });
+
+        function getErrorMessage(code) {
+            const messages = {
+                'auth/user-not-found': 'حساب غير موجود. يرجى إنشاء حساب جديد.',
+                'auth/wrong-password': 'كلمة المرور غير صحيحة.',
+                'auth/invalid-email': 'البريد الإلكتروني غير صالح.',
+                'auth/too-many-requests': 'محاولات كثيرة جداً. يرجى المحاولة لاحقاً.',
+                'auth/network-request-failed': 'خطأ في الشبكة. يرجى التحقق من الاتصال.'
+            };
+            return messages[code] || 'حدث خطأ. يرجى المحاولة مرة أخرى.';
+        }
+    </script>
+</body>
+
+</html>

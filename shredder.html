@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shredder Machine details - Alpha Code Dynamic">
+    <meta name="keywords" content="3D printing, filament, recycling, plastic, sustainable, Egypt, engineering, shredder">
+    <meta name="author" content="Alpha Code Dynamic">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://acd-project.web.app/shredder.html">
+    <meta property="og:title" content="Shredder Machine | Alpha Code Dynamic">
+    <meta property="og:description" content="Transforming plastic waste into small pieces ready for extrusion. The first step in our recycling process.">
+    <meta property="og:image" content="https://acd-project.web.app/favicon.png">
+    
+    <title>Shredder Machine | Alpha Code Dynamic</title>
+
+    <!-- Fonts: Tajawal for Arabic, Outfit for English numbers/brand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Tajawal:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Translations -->
+    <script src="translations.js?v=3" charset="UTF-8"></script>
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+
+<body>
+    
+    <!-- Abstract 3D Background Elements -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Maintenance Mode Overlay -->
+    <div id="maintenanceOverlay"
+        style="display: none; position: fixed; inset: 0; background: #020205; z-index: 10000; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem;">
+        <div style="font-size: 5rem; color: #ffb703; margin-bottom: 2rem;"><i class="ri-hammer-line"></i></div>
+        <h1 style="font-family: 'Tajawal', sans-serif; font-weight: 800; font-size: 3rem; margin-bottom: 1rem;" data-i18n="maint_title">Under Maintenance</h1>
+        <p style="font-family: 'Tajawal', sans-serif; color: #94a3b8; font-size: 1.2rem; max-width: 600px;" data-i18n="maint_desc">We are performing some updates. We'll be back soon!</p>
+        <div style="margin-top: 3rem; font-family: 'Outfit'; color: #ffb703; font-weight: 600; letter-spacing: 2px;">
+            ALPHA CODE DYNAMIC</div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass-card" id="sidebar">
+        <!-- User Profile Section (visible when logged in) -->
+        <div class="sidebar-user-section" id="sidebarUserSection" style="display: none;">
+            <div class="sidebar-user-card" onclick="openUserProfileModal()">
+                <div class="sidebar-user-avatar" id="sidebarUserAvatar">
+                    <i class="ri-user-line"></i>
+                </div>
+                <div class="sidebar-user-info">
+                    <span class="sidebar-user-name" id="sidebarUserName">المستخدم</span>
+                    <span class="sidebar-user-email" id="sidebarUserEmail">email@example.com</span>
+                </div>
+                <i class="ri-edit-line edit-icon"></i>
+            </div>
+        </div>
+
+        <!-- Login Button (visible when logged out) -->
+        <div class="sidebar-auth-section" id="sidebarAuthSection">
+            <a href="login.html" class="sidebar-login-btn">
+                <i class="ri-login-circle-line"></i>
+                <span>تسجيل الدخول</span>
+            </a>
+            <a href="register.html" class="sidebar-register-btn">
+                <i class="ri-user-add-line"></i>
+                <span>إنشاء حساب</span>
+            </a>
+        </div>
+
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon"><i class="ri-recycle-fill"></i></span>
+                <div class="logo-text">
+                    <span class="brand-en" id="brandName">Filament Extruder</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html#home" class="nav-item"><i class="ri-home-4-line"></i> <span data-i18n="nav_home">Home</span></a>
+            <a href="index.html#overview" class="nav-item"><i class="ri-play-circle-line"></i> <span data-i18n="nav_overview">Overview</span></a>
+            <a href="index.html#machine" class="nav-item"><i class="ri-cpu-line"></i> <span data-i18n="nav_machine">Machine</span></a>
+            <a href="index.html#blog" class="nav-item"><i class="ri-article-line"></i> <span data-i18n="nav_blog">Blog</span></a>
+            <a href="index.html#team" class="nav-item"><i class="ri-group-line"></i> <span data-i18n="nav_team">Team</span></a>
+        </nav>
+
+        <!-- Logout Button -->
+        <div class="sidebar-logout" id="sidebarLogout" style="display: none;" onclick="logoutUser()">
+            <i class="ri-logout-circle-line"></i>
+            <span>تسجيل الخروج</span>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" style="display: none;"></div>
+
+    <div class="glass-container">
+
+        <!-- Header -->
+        <header class="glass-header">
+            <button class="icon-btn sidebar-toggle" id="sidebarToggle"><i class="ri-menu-2-line"></i></button>
+            <div class="logo">
+                <span class="logo-icon"><i class="ri-recycle-fill"></i></span>
+                <div class="logo-text">
+                    <span class="brand-en" id="brandNameHeader">Filament Extruder</span>
+                    <span class="brand-sub" id="brandSubHeader">Alpha Code Dynamic</span>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="index.html#overview" data-i18n="nav_overview">Overview</a></li>
+                    <li><a href="index.html#machine" data-i18n="nav_machine">Machine</a></li>
+                    <li><a href="index.html#team" data-i18n="nav_team">Team</a></li>
+                    <li><a href="index.html#blog" data-i18n="nav_blog">Blog</a></li>
+                    <li><a href="index.html#roadmap" data-i18n="nav_roadmap">Roadmap</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="lang-toggle search-toggle" id="searchToggle"><i class="ri-search-line"></i></button>
+                <button class="lang-toggle" id="langToggle" data-i18n="lang_toggle">عربي</button>
+                <a href="index.html#contact" class="btn btn-primary" data-i18n="nav_contact">Contact Us</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- Shredder Hero Section -->
+            <section class="hero" id="home" style="padding-bottom: 3rem;">
+                <div class="hero-content">
+                    <div class="badge"><i class="ri-settings-3-line"></i> <span id="shredderBadgeText" data-i18n="shredder_subtitle">Plastic Processing</span></div>
+                    <h1 class="hero-title" id="shredderDetailsTitle" data-i18n="shredder_details_title" style="margin-bottom:1.5rem;">
+                        Shredder Machine Details
+                    </h1>
+                    <p class="hero-subtitle" id="shredderHeroDesc" data-i18n="shredder_desc">
+                        Transforming plastic waste into small pieces ready for extrusion. The first step in our recycling process.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#details" class="btn btn-primary"><span data-i18n="hero_btn_more">Learn More</span> <i class="ri-arrow-down-line"></i></a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="glass-model-container">
+                        <div class="shredder-video-wrapper" style="max-width: 100%; border-radius: 24px; overflow: hidden; border: 1px solid var(--clr-border);">
+                            <video id="shredderVideo" class="shredder-video" style="width:100%; display:block;" autoplay loop muted playsinline poster="favicon.png">
+                                <source id="shredderVideoSource" src="videos/shredder.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Specifications Section -->
+            <section id="details" style="padding: 4rem 0;">
+                <div class="section-header">
+                    <h5 class="section-subtitle"><i class="ri-speed-line"></i> <span data-i18n="machine_subtitle">Machine Components</span></h5>
+                    <h2 data-i18n="machine_title">Technical Specifications</h2>
+                </div>
+
+                <div class="shredder-stats" style="margin-bottom: 4rem;">
+                    <div class="stat-item glass-card">
+                        <i class="ri-speed-line"></i>
+                        <div class="stat-content-wrapper">
+                            <span id="shredderSpeedValue" class="stat-val" data-i18n="shredder_speed_val">30 RPM</span>
+                            <span id="shredderSpeedLbl" class="stat-lbl" data-i18n="shredder_speed">Rotation Speed</span>
+                        </div>
+                    </div>
+                    <div class="stat-item glass-card">
+                        <i class="ri-scales-3-line"></i>
+                        <div class="stat-content-wrapper">
+                            <span id="shredderCapacityValue" class="stat-val" data-i18n="shredder_capacity_val">50 kg/h</span>
+                            <span id="shredderCapacityLbl" class="stat-lbl" data-i18n="shredder_capacity">Capacity</span>
+                        </div>
+                    </div>
+                    <div class="stat-item glass-card">
+                        <i class="ri-flashlight-line"></i>
+                        <div class="stat-content-wrapper">
+                            <span id="shredderPowerValue" class="stat-val" data-i18n="shredder_power_val">2.2 kW</span>
+                            <span id="shredderPowerLbl" class="stat-lbl" data-i18n="shredder_power">Motor Power</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shredder-container">
+                    <div class="shredder-info" style="grid-column: span 2;">
+                        <div class="info-card glass-card">
+                            <h3 style="color:var(--clr-primary); font-family:var(--font-ar); margin-bottom:1rem;"><i class="ri-focus-3-line"></i> <span id="shredderProcessTitleEl" data-i18n="shredder_process_title">How It Works</span></h3>
+                            <p id="shredderProcessDescEl" style="color:var(--clr-text-muted); font-size:1.1rem; line-height:1.8;" data-i18n="shredder_process_desc">
+                                The shredder grinds plastic bottles and containers into small flakes, preparing them for the extrusion process to create 3D printing filament.
+                            </p>
+                        </div>
+                        
+                        <div class="grid-layout shredder-features-grid" style="margin-top: 2rem;">
+                            <div class="feature-card glass-card">
+                                <i id="shredderF1Icon" class="ri-shield-star-line"></i>
+                                <h4 id="shredderF1Title" data-i18n="shredder_feature1_title">Safety First</h4>
+                                <p id="shredderF1Desc" data-i18n="shredder_feature1_desc">Emergency stop button and protective covers for safe operation</p>
+                            </div>
+                            <div class="feature-card glass-card">
+                                <i id="shredderF2Icon" class="ri-time-line"></i>
+                                <h4 id="shredderF2Title" data-i18n="shredder_feature2_title">High Efficiency</h4>
+                                <p id="shredderF2Desc" data-i18n="shredder_feature2_desc">Processes large quantities of plastic waste quickly and efficiently</p>
+                            </div>
+                            <div class="feature-card glass-card">
+                                <i id="shredderF3Icon" class="ri-settings-3-line"></i>
+                                <h4 id="shredderF3Title" data-i18n="shredder_feature3_title">Adjustable Output</h4>
+                                <p id="shredderF3Desc" data-i18n="shredder_feature3_desc">Customizable blade spacing for different flake sizes</p>
+                            </div>
+                            <div class="feature-card glass-card">
+                                <i id="shredderF4Icon" class="ri-leaf-line"></i>
+                                <h4 id="shredderF4Title" data-i18n="shredder_feature4_title">Eco-Friendly</h4>
+                                <p id="shredderF4Desc" data-i18n="shredder_feature4_desc">Reduces plastic waste going to landfills</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Back Button -->
+            <div class="text-center" style="margin: 4rem 0;">
+                <a href="index.html" class="btn btn-outline" style="padding: 1rem 2.5rem; font-size: 1.1rem; border-radius: 14px;">
+                    <i class="ri-arrow-left-line"></i> <span data-i18n="back_home_btn">Back to Home</span>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="glass-footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="ri-recycle-fill"></i>
+                        <div class="logo-text">
+                            <span class="brand-en" id="brandNameFooter">Filament Extruder</span>
+                            <span class="brand-sub" id="brandSubFooter">Alpha Code Dynamic</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc" id="footerDesc" data-i18n="footer_desc">Filament Extruder project for recycling plastic waste into high-quality 3D printing filaments. A step towards a sustainable future in Egypt.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4 data-i18n="footer_links_title">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#home" data-i18n="nav_home">Home</a></li>
+                        <li><a href="index.html#machine" data-i18n="nav_machine">Machine</a></li>
+                        <li><a href="index.html#team" data-i18n="nav_team">Team</a></li>
+                        <li><a href="index.html#blog" data-i18n="nav_blog">Blog</a></li>
+                        <li><a href="index.html#roadmap" data-i18n="nav_roadmap">Roadmap</a></li>
+                        <li><a href="index.html#contact" data-i18n="nav_contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4 data-i18n="footer_contact_title">Contact Us</h4>
+                    <ul class="contact-list">
+                        <li><i class="ri-mail-line"></i> <span id="footerEmail">alphacodedynamic@gmail.com</span></li>
+                        <li dir="ltr"><i class="ri-phone-line"></i> <span id="footerPhone">+20 100 123 4567</span></li>
+                        <li><i class="ri-map-pin-line"></i> <span id="footerAddress" data-i18n="contact_uni_full">Beni Suef Technological University, Egypt</span></li>
+                    </ul>
+                    <div class="footer-social" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                        <a href="#" id="footerFB" target="_blank"
+                            style="font-size: 1.5rem; color: #fff; opacity: 0.8;"><i
+                                class="ri-facebook-circle-fill"></i></a>
+                        <a href="#" id="footerYT" target="_blank"
+                            style="font-size: 1.5rem; color: #fff; opacity: 0.8;"><i class="ri-youtube-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p id="copyrightText" data-i18n="footer_rights">&copy; 2026 Alpha Code Dynamic. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+                    <a href="#" data-i18n="footer_terms">Terms & Conditions</a>
+                    <a href="#" data-i18n="footer_sitemap">Sitemap</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- User Profile Edit Modal -->
+    <div class="user-profile-modal-overlay" id="userProfileModal" onclick="closeUserProfileModal()">
+        <div class="user-profile-modal-card" onclick="event.stopPropagation()">
+            <button class="user-profile-modal-close" onclick="closeUserProfileModal()">
+                <i class="ri-close-line"></i>
+            </button>
+            <div class="user-profile-modal-header">
+                <div class="profile-edit-avatar-header">
+                    <div class="profile-edit-avatar-lg" id="profileEditAvatar" onclick="document.getElementById('editProfileImage').click()">
+                        <i class="ri-user-line"></i>
+                    </div>
+                    <label for="editProfileImage" class="change-photo-btn">تغيير الصورة</label>
+                    <input type="file" id="editProfileImage" accept="image/*" style="display: none;">
+                </div>
+                <h3>تعديل الملف الشخصي</h3>
+            </div>
+            <div class="user-profile-modal-body">
+                <div class="profile-edit-form">
+                    <div class="profile-edit-group">
+                        <label>الاسم</label>
+                        <div class="input-with-icon">
+                            <i class="ri-user-line"></i>
+                            <input type="text" id="editUserName" placeholder="أدخل اسمك">
+                        </div>
+                    </div>
+                    <div class="profile-edit-group">
+                        <label>رقم الهاتف</label>
+                        <div class="input-with-icon">
+                            <i class="ri-phone-line"></i>
+                            <input type="tel" id="editUserPhone" placeholder="أدخل رقم الهاتف">
+                        </div>
+                    </div>
+                    <div class="profile-edit-group">
+                        <label>البريد الإلكتروني</label>
+                        <div class="input-with-icon">
+                            <i class="ri-mail-line"></i>
+                            <input type="email" id="editUserEmail" placeholder="أدخل بريدك الإلكتروني" disabled>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-edit-actions">
+                    <button class="btn btn-outline" onclick="closeUserProfileModal()">إلغاء</button>
+                    <button class="btn btn-primary" onclick="saveUserProfile()">
+                        <i class="ri-check-line"></i> حفظ التغييرات
+                    </button>
+                </div>
+                <div class="profile-edit-message" id="profileEditMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Search Modal -->
+    <div class="team-modal-overlay" id="searchModal">
+        <div class="glass-modal search-modal-content">
+            <button class="close-modal" id="closeSearchModal"><i class="ri-close-line"></i></button>
+            <div class="modal-body" style="text-align: left;" dir="auto">
+                <div class="search-input-wrapper">
+                    <i class="ri-search-line"></i>
+                    <input type="text" id="searchInput" placeholder="Search articles, components, or team..."
+                        data-i18n-placeholder="search_placeholder">
+                </div>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SDKs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.7.0/firebase-storage-compat.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+    <!-- Main Logic -->
+    <script src="script.js?v=3.1" charset="UTF-8"></script>
+</body>
+
+</html>

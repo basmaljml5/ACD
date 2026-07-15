@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== مشرف معتمد؟ (موجود في supervisors_access) =====
+    function isSupervisor() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/supervisors_access/$(request.auth.token.email));
+    }
+
+    // ===== المالك الأساسي =====
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'basmaljml5@gmail.com';
+    }
+
+    // ===== أي مسؤول (مالك أو مشرف) =====
+    function isAdmin() {
+      return isOwner() || isSupervisor();
+    }
+
+    // ===== المحتوى العام (components, blog, diary, roadmap, gallery, library, team, supervisors, settings) =====
+    match /{collectionName}/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ===== المستخدمين =====
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow delete: if isOwner();
+    }
+
+    // ===== رسائل الاتصال =====
+    match /contact_messages/{messageId} {
+      allow create: if true;
+      allow read, delete: if isAdmin();
+    }
+
+    // ===== صلاحيات المشرفين (كل مشرف يشوف بياناته بس) =====
+    match /supervisors_access/{email} {
+      allow read: if request.auth != null && (request.auth.token.email == email || isOwner());
+      allow write: if isOwner();
+      allow delete: if isOwner();
+    }
+
+    // ===== سجل الأدمن (المالك بس) =====
+    match /admin_logs/{doc} {
+      allow read, write: if isOwner();
+    }
+
+    // ===== الـ IPs المحظورة (المالك بس) =====
+    match /blocked_ips/{doc} {
+      allow read, write: if isOwner();
+    }
+
+    // ===== أخطاء النظام =====
+    match /system_errors/{doc} {
+      allow read: if isAdmin();
+      allow write: if true;
+    }
+
+    // ===== الإشعارات =====
+    match /notifications/{doc} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // ===== الإحصائيات =====
+    match /stats/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

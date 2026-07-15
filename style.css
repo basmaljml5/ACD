@@ -1,0 +1,253 @@
+:root {
+  color-scheme: light;
+  --ink: #121917;
+  --muted: #64706b;
+  --panel: rgba(238, 242, 237, 0.88);
+  --panel-strong: rgba(247, 249, 245, 0.96);
+  --green: #24613a;
+  --green-dark: #173f2a;
+  --amber: #c98932;
+  --danger: #d82420;
+  --line: rgba(26, 39, 35, 0.18);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#app,
+#viewer {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1b2838 0%, #0c141c 100%);
+  color: var(--ink);
+}
+
+#app {
+  position: relative;
+  isolation: isolate;
+}
+
+#viewer {
+  position: absolute;
+  inset: 0;
+}
+
+canvas {
+  display: block;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  right: 22px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--green);
+  direction: ltr;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  direction: ltr;
+  font-size: clamp(1.5rem, 2.8vw, 3rem);
+  line-height: 1;
+}
+
+.brand-mark {
+  direction: ltr;
+  max-width: 220px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(246, 249, 244, 0.9);
+  color: var(--green-dark);
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(19, 40, 27, 0.12);
+}
+
+/* ===== TOOLBAR — hidden ===== */
+.toolbar {
+  display: none;
+}
+
+.control-button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 16px;
+  background: var(--panel-strong);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  box-shadow: 0 16px 40px rgba(22, 43, 28, 0.14);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.control-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(22, 107, 43, 0.45);
+  background: #ffffff;
+}
+
+.control-button.power {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.button-icon {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--danger);
+  box-shadow: 0 0 0 4px rgba(216, 36, 32, 0.12);
+}
+
+body.powered .button-icon {
+  background: #26ba53;
+  box-shadow: 0 0 0 4px rgba(38, 186, 83, 0.18), 0 0 16px rgba(38, 186, 83, 0.85);
+}
+
+/* ===== STATUS PANEL — hidden ===== */
+.status-panel {
+  display: none;
+}
+
+/* ===== HINT — hidden ===== */
+.hint {
+  display: none;
+}
+
+/* ===== 3D LABELS ===== */
+.label {
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  min-width: max-content;
+  border: 1px solid rgba(15, 79, 34, 0.22);
+  border-radius: 6px;
+  padding: 5px 8px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #152019;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(25, 34, 27, 0.12);
+  pointer-events: none;
+}
+
+.label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.label.hidden {
+  display: none;
+}
+
+/* ===== FULLSCREEN MODE ===== */
+body.fullscreen-3d .fullscreen-exit {
+  display: flex;
+}
+
+.fullscreen-exit {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 200;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  transition: background 0.2s;
+}
+
+.fullscreen-exit:active {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 760px) {
+  .topbar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .eyebrow {
+    font-size: 0.65rem;
+    margin-bottom: 2px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  .brand-mark {
+    display: none;
+  }
+
+  .label {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .label::before {
+    width: 5px;
+    height: 5px;
+    margin-right: 4px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 380px) {
+  h1 {
+    font-size: 1.1rem;
+  }
+}
